@@ -1,0 +1,19 @@
+services:
+  kith-and-kin:
+    build: .
+    image: kith-and-kin:latest
+    container_name: kith-and-kin
+    restart: unless-stopped
+    ports:
+      - "${PORT:-27418}:8080"
+    environment:
+      ACCESS_CODE: "${ACCESS_CODE:-4321}"
+    volumes:
+      - kith-data:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  kith-data:
